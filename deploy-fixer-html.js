@@ -3,7 +3,7 @@ import path from "path";
 import { execSync } from "child_process";
 import fetch from "node-fetch";
 
-const USE_GIT_PUSH = true;
+const USE_GIT_PUSH = process.argv.includes("--approve") && process.env.ALLOW_GIT_PUSH === "true";
 const OPENAI_API_KEY = process.env.OPENAI_API_KEY;
 
 // Helper: recursively get files by extension
@@ -118,4 +118,5 @@ async function aiCheck() {
     }
 }
 
-aiCheck();
+if (process.env.ALLOW_AI_AUDIT === "true") aiCheck();
+else console.log("[Info] AI source review is disabled. Set ALLOW_AI_AUDIT=true to opt in.");
